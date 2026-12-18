@@ -17,7 +17,7 @@ Everything else, such as address, ZIP, image link and duplicate checks, applies 
 
 1. Copy the script to your clipboard:
    ```bash
-   pbcopy < ~/ml/bigquery-qc/QC_Check.gs
+   pbcopy < ~/ml/polling-image-final-tab-qc/QC_Check.gs
    ```
 2. Open the Google Sheet, then go to **Extensions → Apps Script**.
 3. Make sure only **one** file in the **Files** list contains the QC script. Select everything in that file, delete it, paste the script in, and click **Save** (the disk icon). Apps Script treats all files in a project as one program, so a second copy causes `SyntaxError: Identifier 'QC_CONFIG' has already been declared`.
@@ -187,7 +187,7 @@ To add a rule, write a `check…_()` function that pushes `makeIssue_(severity, 
 `tests/` has three Node scripts that run the rule logic on sample data with problems planted on purpose, without Google Sheets:
 
 ```bash
-cd ~/ml/bigquery-qc
+cd ~/ml/polling-image-final-tab-qc
 node tests/test_precinct_assigned.js   # a sheet of precinct-assigned rows
 node tests/test_vote_center.js         # a sheet of vote center and early vote rows
 node tests/test_mixed.js               # both kinds on one sheet, plus column rules by sheet makeup
